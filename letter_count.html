@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文字数カウント</title>
+</head>
+<body>
+    <h1>文字数カウント</h1>
+    <label for="input">入力された文章の文字数を数えます</label>
+    <p>
+        <label for="countWhitespace">空白をカウントする</label>
+        <input type="checkbox" id="countWhiteSpace">
+    </p>
+    <p id="output"></p>
+    <p>
+        <textarea id="input" cols="70" rows="30"></textarea>
+    </p>
+    <button type="button" id="clear">入力をクリア</button>
+    <script src="./letter_count.js"></script>
+</body>
+</html>
