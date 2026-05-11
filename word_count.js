@@ -2,6 +2,7 @@
 
 const inputElement = document.getElementById("input");
 const outputElement = document.getElementById("output");
+const copyButton = document.getElementById("copy");
 const clearButton = document.getElementById("clear");
 
 const whiteSpacePattern = /[ 　(\n)]/g;
@@ -20,7 +21,21 @@ const clearText = function(e) {
     countWords(e);
 }
 
+
+const copyText = function(e) {
+    if (!navigator.clipboard) {
+        alert("このブラウザはコピーに対応していません");
+        return;
+    }
+
+    navigator.clipboard.writeText(inputElement.value).then(
+        function() {alert("コピーしました")},
+        function() {alert("コピーに失敗しました")},
+    )
+}
+
 inputElement.addEventListener("input", countWords);
 clearButton.addEventListener("click", clearText);
+copyButton.addEventListener("click", copyText);
 
 countWords(null);

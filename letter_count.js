@@ -3,6 +3,7 @@
 const inputElement = document.getElementById("input");
 const outputElement = document.getElementById("output");
 const clearButton = document.getElementById("clear");
+const copyButton = document.getElementById("copy");
 const whiteSpaceCheckBox = document.getElementById("countWhiteSpace");
 
 const whiteSpacePattern = /[ 　]/g;
@@ -22,8 +23,21 @@ const clearText = function(e) {
     countLetters(e);
 }
 
+const copyText = function(e) {
+    if (!navigator.clipboard) {
+        alert("このブラウザはコピーに対応していません");
+        return;
+    }
+
+    navigator.clipboard.writeText(inputElement.value).then(
+        function() {alert("コピーしました")},
+        function() {alert("コピーに失敗しました")},
+    )
+}
+
 inputElement.addEventListener("input", countLetters);
 clearButton.addEventListener("click", clearText);
+copyButton.addEventListener("click", copyText);
 whiteSpaceCheckBox.addEventListener("change", countLetters);
 
 countLetters(null);
